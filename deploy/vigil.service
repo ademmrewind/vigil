@@ -1,0 +1,28 @@
+# /etc/systemd/system/vigil.service
+[Unit]
+Description=vigil server monitor (Telegram alerts)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vigil
+Group=vigil
+# Token lives here, readable by root and vigil only: VIGIL_TELEGRAM_TOKEN=...
+EnvironmentFile=/etc/vigil/env
+ExecStart=/opt/vigil/venv/bin/vigil run -c /etc/vigil/vigil.toml
+Restart=always
+RestartSec=10
+
+# Hardening: vigil only needs to read system stats and open network sockets.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

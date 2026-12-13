@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vigil"
+version = "0.1.0"
+description = "Self-hosted server monitor that talks to you on Telegram: CPU, memory, disk, websites, TLS certificates, ports and services."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Adem" }]
+keywords = ["monitoring", "telegram", "bot", "uptime", "alerting", "devops", "ssl", "self-hosted"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: No Input/Output (Daemon)",
+  "Intended Audience :: System Administrators",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+  "Typing :: Typed",
+]
+dependencies = ["psutil>=5.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+vigil = "vigil.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ademmrewind/vigil"
+Issues = "https://github.com/ademmrewind/vigil/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vigil"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "ASYNC"]

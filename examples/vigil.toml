@@ -1,0 +1,70 @@
+# vigil configuration. Docs: https://github.com/ademmrewind/vigil
+#
+# The bot token is NOT stored here. Put it in an environment variable:
+#   export VIGIL_TELEGRAM_TOKEN="<token from @BotFather>"
+
+[telegram]
+token_env = "VIGIL_TELEGRAM_TOKEN"
+# Who may talk to the bot and receive alerts. Send /id to the bot to find yours.
+chat_ids = [123456789]
+
+[monitor]
+interval = 60           # seconds between check rounds
+reminder = 3600         # repeat an unresolved alert every N seconds (0 = never)
+daily_report = "09:00"  # local time for a daily summary ("" to disable)
+# hostname = "web-01"   # name shown in messages (default: system hostname)
+
+[[check]]
+type = "cpu"
+warning = 85
+critical = 95
+confirm = 3             # alert only after 3 bad rounds in a row
+
+[[check]]
+type = "memory"
+warning = 85
+critical = 95
+confirm = 2
+
+[[check]]
+type = "disk"
+path = "/"
+warning = 80
+critical = 90
+
+[[check]]
+type = "load"
+warning = 1.5           # load per CPU core
+critical = 3
+confirm = 5
+
+[[check]]
+type = "http"
+name = "website"
+url = "https://example.com/"
+expect_status = 200
+# contains = "Welcome"  # optional text that must appear in the page
+warning = 1500          # response time in ms
+critical = 5000
+confirm = 2
+
+[[check]]
+type = "tls"
+host = "example.com"
+warning = 21            # days left on the certificate
+critical = 7
+
+[[check]]
+type = "tcp"
+name = "postgres"
+host = "127.0.0.1"
+port = 5432
+
+[[check]]
+type = "systemd"
+unit = "nginx"
+
+# [[check]]
+# type = "process"
+# process = "gunicorn"
+# min_count = 2
