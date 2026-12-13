@@ -1,6 +1,5 @@
 import http.server
 import socket
-import sys
 import threading
 
 import pytest
@@ -35,11 +34,11 @@ def test_disk_thresholds_trigger(tmp_path):
     assert DiskCheck(name="disk", path=str(tmp_path), critical=0).run().status is Status.CRITICAL
 
 
-def test_process_check_finds_python():
-    exe = "python" if sys.platform != "win32" else "python.exe"
-    assert ProcessCheck(name="p", process=exe).run().status is Status.OK or (
-        ProcessCheck(name="p", process="python").run().status is Status.OK
-    )
+def test_process_check_finds_this_process():
+    import psutil
+
+    own_name = psutil.Process().name()  # "python", "python3.12", "Python", "python.exe", ...
+    assert ProcessCheck(name="p", process=own_name).run().status is Status.OK
     assert ProcessCheck(name="p", process="no-such-process-xyz").run().status is Status.CRITICAL
 
 
